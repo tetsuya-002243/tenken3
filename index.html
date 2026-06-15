@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
+<title>橋梁点検 写真野帳 v5</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="写真野帳">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>橋梁点検 写真野帳 v5</h1><p>GoodNotes風：PDF操作・ペン・文字・写真アイコン</p></div>
+  <div class="headBtns">
+    <button id="appZoomOut">画面−</button><button id="appZoomIn">画面＋</button>
+    <button id="csvBtn">CSV</button><button id="jsonBtn">保存</button><button id="zipBtn">写真ZIP</button>
+  </div>
+</header>
+
+<main id="appMain">
+<section class="panel">
+  <h2>1. 案件情報</h2>
+  <div class="grid">
+    <label>橋梁名<input id="bridge" value="試作橋"></label>
+    <label>路線名<input id="route"></label>
+    <label>点検日<input id="date" type="date"></label>
+    <label>点検者<input id="person"></label>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>2. PDFを読み込み</h2>
+  <input id="pdfInput" type="file" accept="application/pdf">
+  <p class="note">PDFを選ぶと、自動で下の「5. 損傷図編集画面」に表示します。</p>
+</section>
+
+<section class="panel">
+  <h2>3. SharePoint / OneDrive保存設定</h2>
+  <div class="grid">
+    <label>保存先フォルダ<input id="folder" placeholder="例：橋梁点検/野間橋/写真"></label>
+    <label>SharePointサイト名<input id="site"></label>
+  </div>
+  <p class="note">完全自動保存はMicrosoft 365側のアプリ登録後に追加します。現版は写真ZIP・CSV出力対応です。</p>
+</section>
+
+<section class="panel stickyTools">
+  <h2>4. 操作ツール</h2>
+  <div class="toolbar">
+    <button class="tool active" id="move">✋ 移動</button>
+    <button class="tool" id="photoIcon">📷 写真</button>
+    <button class="tool" id="pen">✍️ ペン</button>
+    <button class="tool" id="marker">🟨 マーカー</button>
+    <button class="tool" id="text">T 文字</button>
+    <button class="tool" id="eraser">消しゴム</button>
+    <button id="undo">戻す</button>
+    <button id="reset">表示リセット</button>
+    <button class="danger" id="clearPage">ページ記入削除</button>
+  </div>
+  <div class="toolbar smallTools">
+    <button id="prev">◀</button><span id="page" class="badge">PDF未読込</span><button id="next">▶</button>
+    <label>ペン太さ<input id="penSize" type="range" min="1" max="12" value="3"></label>
+    <label>色<input id="penColor" type="color" value="#dc2626"></label>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>5. 損傷図編集画面</h2>
+  <p class="note">PDF内を1本指でスライド、2本指でピンチ拡大縮小。ツールを選ぶと、その場で編集できます。</p>
+  <div id="view">
+    <div id="stage">
+      <canvas id="pdf"></canvas>
+      <canvas id="ink"></canvas>
+      <div id="icons"></div>
+      <div id="empty">PDFを読み込むとここに表示されます</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>6. 写真管理</h2>
+  <div id="sel" class="sel">写真アイコンを選択してください</div>
+  <div class="grid">
+    <label>写真見出し<input id="title" placeholder="例：A1橋台 ひびわれ"></label>
+    <label>写真ファイル名<input id="fname" placeholder="未入力なら自動命名"></label>
+    <label>写真備考<input id="note" placeholder="例：A1側から、下面"></label>
+  </div>
+  <label>メモ<textarea id="memo" rows="3"></textarea></label>
+  <div class="toolbar">
+    <label class="cam">写真を撮影・添付<input id="photo" type="file" accept="image/*" capture="environment" multiple></label>
+    <button id="saveInfo">保存</button>
+    <button id="delIcon" class="danger">選択アイコン削除</button>
+  </div>
+  <div id="preview" class="photos"></div>
+</section>
+
+<section class="panel"><h2>7. 記録一覧</h2><div id="list"></div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body></html>
